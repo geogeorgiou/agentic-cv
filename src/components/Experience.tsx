@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
 
 function TechPill({ label }: { label: string }) {
   return (
@@ -98,6 +98,20 @@ export function Experience() {
     setSelectedId(selectedId === id ? null : id);
   };
 
+  // Cards expand on click; give keyboard and screen-reader users the same toggle.
+  // Keys pressed on nested links bubble up, so only react when the card itself has focus.
+  const cardToggleProps = (id: string) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-expanded': selectedId === id,
+    onClick: () => handleCardClick(id),
+    onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      handleCardClick(id);
+    },
+  });
+
   return (
     <section ref={sectionRef} className="py-32 bg-surface-container-low relative" id="experience">
       <div className="max-w-7xl mx-auto px-8">
@@ -116,7 +130,7 @@ export function Experience() {
         <div className="flex flex-col gap-4 max-w-4xl mx-auto">
           {/* ── AgileActors ── */}
           <div style={slideStyle(visible, CARDS[0].slideDelay)}>
-            <div className={`${cardClass} border-outline-variant/20`} onClick={() => handleCardClick('agile-actors')}>
+            <div className={`${cardClass} border-outline-variant/20`} {...cardToggleProps('agile-actors')}>
               <div style={contentStyle(visible, CARDS[0].contentDelay)}>
                 <CardHeader
                   href="https://www.agileactors.com/"
@@ -275,7 +289,7 @@ export function Experience() {
 
           {/* ── Netu ── */}
           <div style={slideStyle(visible, CARDS[1].slideDelay)}>
-            <div className={`${cardClass} border-outline-variant/20`} onClick={() => handleCardClick('netu')}>
+            <div className={`${cardClass} border-outline-variant/20`} {...cardToggleProps('netu')}>
               <div style={contentStyle(visible, CARDS[1].contentDelay)}>
                 <CardHeader
                   href="https://www.netugroup.com/"
@@ -306,7 +320,7 @@ export function Experience() {
 
           {/* ── Dataverse ── */}
           <div style={slideStyle(visible, CARDS[2].slideDelay)}>
-            <div className={`${cardClass} border-primary/20`} onClick={() => handleCardClick('dataverse')}>
+            <div className={`${cardClass} border-primary/20`} {...cardToggleProps('dataverse')}>
               <div style={contentStyle(visible, CARDS[2].contentDelay)}>
                 <CardHeader
                   href="https://www.dataverse.gr/"

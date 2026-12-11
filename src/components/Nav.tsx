@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { type SectionId, useActiveSection } from '@/hooks/useActiveSection';
+import type { SectionId } from '@/hooks/useActiveSection';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import { config } from '@/config';
 
 /**
