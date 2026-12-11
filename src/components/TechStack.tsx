@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { useIsDesktop } from '@/hooks/useIsDesktop';
+
 import techStackBg from '@/assets/techstack-bg.webp';
+import { useIsDesktop } from '@/hooks/useIsDesktop';
 
 const BACKGROUND_IMG = techStackBg;
 
@@ -27,7 +28,7 @@ const CARD_CONFIG = [
 // Shared SVG turbulence filter — same technique as the CodePen
 function TurbulenceFilter() {
   return (
-    <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true">
+    <svg className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
       <defs>
         <filter id="electric-turbulence" colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
           <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="10" result="noise1" seed="1" />
@@ -87,7 +88,7 @@ function ElectricBorderLayers({ color }: { color: string }) {
         }}
       />
       <div
-        className="absolute rounded-[2rem] -z-10"
+        className="absolute -z-10 rounded-[2rem]"
         style={{
           inset: '-4px',
           background: `linear-gradient(-30deg, ${color}, transparent, ${color})`,
@@ -104,7 +105,7 @@ function ElectricBorderLayers({ color }: { color: string }) {
 function ElectricBorder({ color, appearDelay }: { color: string; appearDelay: number }) {
   return (
     <div
-      className="absolute inset-0 rounded-[2rem] pointer-events-none z-10"
+      className="pointer-events-none absolute inset-0 z-10 rounded-[2rem]"
       style={{ animation: `electric-appear 5s ease-in-out ${appearDelay}ms both` }}
     >
       <ElectricBorderLayers color={color} />
@@ -137,7 +138,7 @@ function PokerCard({ index, visible, front, badge }: PokerCardProps) {
 
   return (
     <div
-      className="relative [perspective:1200px] transition-transform duration-300"
+      className="relative transition-transform duration-300 [perspective:1200px]"
       style={{ transform: hovered ? 'translateY(-8px)' : 'translateY(0)' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -156,9 +157,9 @@ function PokerCard({ index, visible, front, badge }: PokerCardProps) {
         <div className="[backface-visibility:hidden]">{front}</div>
 
         {/* ── Back face — face-down, icon only ── */}
-        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 [transform:rotateY(180deg)] [backface-visibility:hidden]">
           <div
-            className="glass-card rounded-[2rem] h-full flex flex-col items-center justify-center border border-outline-variant/20 overflow-hidden"
+            className="flex h-full flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-outline-variant/20 glass-card"
             style={{ minHeight: '200px' }}
           >
             <div
@@ -168,21 +169,21 @@ function PokerCard({ index, visible, front, badge }: PokerCardProps) {
                 backgroundSize: '12px 12px',
               }}
             />
-            <span className={`absolute top-4 left-4 material-symbols-outlined text-sm opacity-30 ${iconColor}`}>
+            <span className={`absolute top-4 left-4 text-sm opacity-30 material-symbols-outlined ${iconColor}`}>
               {icon}
             </span>
             <span
-              className={`absolute bottom-4 right-4 material-symbols-outlined text-sm opacity-30 ${iconColor} rotate-180`}
+              className={`absolute right-4 bottom-4 text-sm opacity-30 material-symbols-outlined ${iconColor} rotate-180`}
             >
               {icon}
             </span>
             <div
-              className="relative flex items-center justify-center w-20 h-20 rounded-2xl"
+              className="relative flex h-20 w-20 items-center justify-center rounded-2xl"
               style={{ background: `${color}18`, boxShadow: `0 0 30px 8px ${color}22` }}
             >
               <div className="absolute inset-0 rounded-2xl blur-xl" style={{ background: `${color}30` }} />
               <span
-                className={`material-symbols-outlined text-5xl relative z-10 ${iconColor}`}
+                className={`relative z-10 text-5xl material-symbols-outlined ${iconColor}`}
                 style={{ fontVariationSettings: "'FILL' 1", filter: `drop-shadow(0 0 8px ${color}88)` }}
               >
                 {icon}
@@ -197,7 +198,7 @@ function PokerCard({ index, visible, front, badge }: PokerCardProps) {
 
       {/* Hover electric border — CSS transition, stays while hovered */}
       <div
-        className="absolute inset-0 rounded-[2rem] pointer-events-none z-10"
+        className="pointer-events-none absolute inset-0 z-10 rounded-[2rem]"
         style={{ opacity: hovered ? 1 : 0, transition: 'opacity 0.3s ease' }}
       >
         <ElectricBorderLayers color={color} />
@@ -225,41 +226,41 @@ export function TechStack() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-32 relative overflow-x-hidden" id="tech-stack">
+    <section ref={sectionRef} className="relative overflow-x-hidden py-32" id="tech-stack">
       <TurbulenceFilter />
 
-      <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none">
-        <img className="w-full h-full object-cover" src={BACKGROUND_IMG} alt="" />
+      <div className="pointer-events-none absolute top-0 right-0 h-full w-full opacity-5">
+        <img className="h-full w-full object-cover" src={BACKGROUND_IMG} alt="" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-8 relative z-10">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-6 tracking-tight">
+      <div className="relative z-10 mx-auto max-w-7xl px-8">
+        <div className="mb-20 text-center">
+          <h2 className="mb-6 font-headline text-4xl font-bold tracking-tight text-on-surface md:text-5xl">
             Technical Expertise
           </h2>
-          <p className="text-on-surface-variant max-w-xl mx-auto text-lg">
+          <p className="mx-auto max-w-xl text-lg text-on-surface-variant">
             Engineering toolkit optimized for performance, scalability, and developer experience.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-3">
           {/* ── Backend ── */}
           <PokerCard
             index={0}
             visible={visible}
             front={
-              <div className="glass-card p-8 rounded-[2rem] flex flex-col border border-outline-variant/10 transition-transform duration-300">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="material-symbols-outlined text-primary">dns</span>
+              <div className="flex flex-col rounded-[2rem] border border-outline-variant/10 p-8 glass-card transition-transform duration-300">
+                <div className="mb-8 flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <span className="text-primary material-symbols-outlined">dns</span>
                   </div>
-                  <h3 className="text-xl font-bold font-headline">Backend</h3>
+                  <h3 className="font-headline text-xl font-bold">Backend</h3>
                 </div>
                 <ul className="space-y-4">
                   {BACKEND_SKILLS.map((skill) => (
                     <li key={skill} className="flex items-center gap-3 text-on-surface-variant">
                       <span
-                        className="material-symbols-outlined text-primary text-sm"
+                        className="text-sm text-primary material-symbols-outlined"
                         style={{ fontVariationSettings: "'FILL' 1" }}
                       >
                         check_circle
@@ -277,19 +278,19 @@ export function TechStack() {
             index={1}
             visible={visible}
             badge={
-              <div className="absolute -top-4 right-7 z-20 bg-primary text-on-primary px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] shadow-lg">
+              <div className="absolute -top-4 right-7 z-20 rounded-full bg-primary px-5 py-1.5 text-xs font-bold tracking-[0.2em] text-on-primary uppercase shadow-lg">
                 Mastery
               </div>
             }
             front={
-              <div className="glass-card p-8 rounded-[2rem] flex flex-col border border-outline-variant/10 transition-transform duration-300">
-                <div className="flex items-center gap-6 mb-10">
-                  <div className="w-16 h-16 bg-secondary/20 rounded-2xl flex items-center justify-center">
-                    <span className="material-symbols-outlined text-4xl text-secondary">devices</span>
+              <div className="flex flex-col rounded-[2rem] border border-outline-variant/10 p-8 glass-card transition-transform duration-300">
+                <div className="mb-10 flex items-center gap-6">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/20">
+                    <span className="text-4xl text-secondary material-symbols-outlined">devices</span>
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold font-headline">Frontend</h3>
-                    <p className="text-on-surface-variant text-sm font-label uppercase tracking-widest mt-1">
+                    <h3 className="font-headline text-3xl font-bold">Frontend</h3>
+                    <p className="mt-1 font-label text-sm tracking-widest text-on-surface-variant uppercase">
                       Core Specialization
                     </p>
                   </div>
@@ -298,7 +299,7 @@ export function TechStack() {
                   {FRONTEND_SKILLS.map((skill) => (
                     <li key={skill} className="flex items-center gap-3 text-on-surface-variant">
                       <span
-                        className="material-symbols-outlined text-secondary text-base"
+                        className="text-base text-secondary material-symbols-outlined"
                         style={{ fontVariationSettings: "'FILL' 1" }}
                       >
                         check_circle
@@ -316,18 +317,18 @@ export function TechStack() {
             index={2}
             visible={visible}
             front={
-              <div className="glass-card p-8 rounded-[2rem] flex flex-col border border-outline-variant/10 transition-transform duration-300">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-tertiary/10 rounded-full flex items-center justify-center">
-                    <span className="material-symbols-outlined text-tertiary">rocket_launch</span>
+              <div className="flex flex-col rounded-[2rem] border border-outline-variant/10 p-8 glass-card transition-transform duration-300">
+                <div className="mb-8 flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tertiary/10">
+                    <span className="text-tertiary material-symbols-outlined">rocket_launch</span>
                   </div>
-                  <h3 className="text-xl font-bold font-headline">Pipelines</h3>
+                  <h3 className="font-headline text-xl font-bold">Pipelines</h3>
                 </div>
                 <ul className="space-y-4">
                   {PIPELINE_SKILLS.map((skill) => (
                     <li key={skill} className="flex items-center gap-3 text-on-surface-variant">
                       <span
-                        className="material-symbols-outlined text-tertiary text-sm"
+                        className="text-sm text-tertiary material-symbols-outlined"
                         style={{ fontVariationSettings: "'FILL' 1" }}
                       >
                         check_circle
