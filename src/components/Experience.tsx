@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
 
 function TechPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-label bg-surface-container border border-outline-variant/30 text-on-surface-variant">
+    <span className="inline-flex items-center rounded-full border border-outline-variant/30 bg-surface-container px-3 py-1 font-label text-xs text-on-surface-variant">
       {label}
     </span>
   );
@@ -25,13 +25,13 @@ function CardHeader({
   periodColor: string;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="flex items-center gap-6">
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-10 h-10 sm:w-14 sm:h-14 bg-surface-container-lowest bg-white rounded-xl flex items-center justify-center shrink-0"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-container-lowest bg-white sm:h-14 sm:w-14"
           aria-label={`Visit ${name} website`}
         >
           <img
@@ -42,12 +42,12 @@ function CardHeader({
           />
         </a>
         <div>
-          <h3 className="text-2xl font-headline font-bold text-on-surface">{name}</h3>
-          <span className={`${badgeColor} font-label text-xs uppercase tracking-widest`}>{badge}</span>
+          <h3 className="font-headline text-2xl font-bold text-on-surface">{name}</h3>
+          <span className={`${badgeColor} font-label text-xs tracking-widest uppercase`}>{badge}</span>
         </div>
       </div>
-      <div className="text-left sm:text-right shrink-0">
-        <span className={`${periodColor} font-bold text-sm whitespace-nowrap`}>{period}</span>
+      <div className="shrink-0 text-left sm:text-right">
+        <span className={`${periodColor} text-sm font-bold whitespace-nowrap`}>{period}</span>
       </div>
     </div>
   );
@@ -98,25 +98,39 @@ export function Experience() {
     setSelectedId(selectedId === id ? null : id);
   };
 
+  // Cards expand on click; give keyboard and screen-reader users the same toggle.
+  // Keys pressed on nested links bubble up, so only react when the card itself has focus.
+  const cardToggleProps = (id: string) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-expanded': selectedId === id,
+    onClick: () => handleCardClick(id),
+    onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      handleCardClick(id);
+    },
+  });
+
   return (
-    <section ref={sectionRef} className="py-32 bg-surface-container-low relative" id="experience">
-      <div className="max-w-7xl mx-auto px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-6">
+    <section ref={sectionRef} className="relative bg-surface-container-low py-32" id="experience">
+      <div className="mx-auto max-w-7xl px-8">
+        <div className="mb-24 flex flex-col items-end justify-between gap-6 md:flex-row">
           <div className="max-w-xl">
-            <h2 className="text-4xl md:text-5xl font-headline font-bold text-on-surface tracking-tight mb-4">
+            <h2 className="mb-4 font-headline text-4xl font-bold tracking-tight text-on-surface md:text-5xl">
               Professional Journey
             </h2>
-            <div className="h-1.5 w-24 bg-primary rounded-full" />
+            <div className="h-1.5 w-24 rounded-full bg-primary" />
           </div>
-          <p className="text-on-surface-variant text-lg font-body max-w-sm text-center md:text-left">
+          <p className="max-w-sm text-center font-body text-lg text-on-surface-variant md:text-left">
             Experience spanning both public and private sectors, delivering solutions across diverse business domains.
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 max-w-4xl mx-auto">
+        <div className="mx-auto flex max-w-4xl flex-col gap-4">
           {/* ── AgileActors ── */}
           <div style={slideStyle(visible, CARDS[0].slideDelay)}>
-            <div className={`${cardClass} border-outline-variant/20`} onClick={() => handleCardClick('agile-actors')}>
+            <div className={`${cardClass} border-outline-variant/20`} {...cardToggleProps('agile-actors')}>
               <div style={contentStyle(visible, CARDS[0].contentDelay)}>
                 <CardHeader
                   href="https://www.agileactors.com/"
@@ -129,17 +143,17 @@ export function Experience() {
               </div>
 
               <div
-                className={`${contentRevealClass} ${selectedId === 'agile-actors' ? '!max-h-[600px] !opacity-100 !overflow-y-auto !mt-6' : ''}`}
+                className={`${contentRevealClass} ${selectedId === 'agile-actors' ? '!mt-6 !max-h-[600px] !overflow-y-auto !opacity-100' : ''}`}
               >
-                <p className="text-secondary font-label text-sm mb-6 uppercase tracking-widest">
+                <p className="mb-6 font-label text-sm tracking-widest text-secondary uppercase">
                   Senior Software Engineer / Tech Lead
                 </p>
 
                 <div className="space-y-8">
                   <div>
-                    <p className="text-on-surface font-body font-semibold mb-2">Sportion</p>
-                    <p className="text-on-surface-variant font-body leading-relaxed mb-4">
-                      <ul className="list-disc ml-6">
+                    <p className="mb-2 font-body font-semibold text-on-surface">Sportion</p>
+                    <p className="mb-4 font-body leading-relaxed text-on-surface-variant">
+                      <ul className="ml-6 list-disc">
                         <li>
                           Established a structured, feature-based development approach to improve scalability and
                           maintainability.
@@ -211,10 +225,10 @@ export function Experience() {
                   </div>
 
                   <div>
-                    <p className="text-on-surface font-body font-semibold mb-2">
+                    <p className="mb-2 font-body font-semibold text-on-surface">
                       Allwyn Lottery Solutions — NextJS Engineer
                     </p>
-                    <p className="text-on-surface-variant font-body leading-relaxed mb-4">
+                    <p className="mb-4 font-body leading-relaxed text-on-surface-variant">
                       Migrated a legacy application to the latest App Router Next.JS stack, taking ownership of
                       abstracting and modularizing existing logic. Implemented comprehensive unit and integration tests,
                       developed a centralised re-usable error-handling solution and designed an RBAC layer covering both
@@ -238,10 +252,10 @@ export function Experience() {
                   </div>
 
                   <div>
-                    <p className="text-on-surface font-body font-semibold mb-2">
+                    <p className="mb-2 font-body font-semibold text-on-surface">
                       Newcross Healthcare — React FE Engineer
                     </p>
-                    <p className="text-on-surface-variant font-body leading-relaxed mb-4">
+                    <p className="mb-4 font-body leading-relaxed text-on-surface-variant">
                       Migrated and refactored a JavaScript codebase to TypeScript while in production. Guided a scrum
                       team to deliver an MVP React product tested at both unit and E2E level. Contributed to a
                       company-wide Component Design System and built the new HR system spanning both React frontend and
@@ -275,7 +289,7 @@ export function Experience() {
 
           {/* ── Netu ── */}
           <div style={slideStyle(visible, CARDS[1].slideDelay)}>
-            <div className={`${cardClass} border-outline-variant/20`} onClick={() => handleCardClick('netu')}>
+            <div className={`${cardClass} border-outline-variant/20`} {...cardToggleProps('netu')}>
               <div style={contentStyle(visible, CARDS[1].contentDelay)}>
                 <CardHeader
                   href="https://www.netugroup.com/"
@@ -288,10 +302,10 @@ export function Experience() {
               </div>
 
               <div
-                className={`${contentRevealClass} ${selectedId === 'netu' ? '!max-h-[600px] !opacity-100 !overflow-y-auto !mt-6' : ''}`}
+                className={`${contentRevealClass} ${selectedId === 'netu' ? '!mt-6 !max-h-[600px] !overflow-y-auto !opacity-100' : ''}`}
               >
-                <p className="text-secondary font-label text-sm mb-4 uppercase tracking-widest">Fullstack Developer</p>
-                <p className="text-on-surface-variant font-body leading-relaxed mb-4">
+                <p className="mb-4 font-label text-sm tracking-widest text-secondary uppercase">Fullstack Developer</p>
+                <p className="mb-4 font-body leading-relaxed text-on-surface-variant">
                   Worked as a consultant on the new eJustice product for the Greek Police, migrating a legacy backend
                   MVC codebase to a modern REST architecture while simultaneously building the frontend.
                 </p>
@@ -306,7 +320,7 @@ export function Experience() {
 
           {/* ── Dataverse ── */}
           <div style={slideStyle(visible, CARDS[2].slideDelay)}>
-            <div className={`${cardClass} border-primary/20`} onClick={() => handleCardClick('dataverse')}>
+            <div className={`${cardClass} border-primary/20`} {...cardToggleProps('dataverse')}>
               <div style={contentStyle(visible, CARDS[2].contentDelay)}>
                 <CardHeader
                   href="https://www.dataverse.gr/"
@@ -319,12 +333,12 @@ export function Experience() {
               </div>
 
               <div
-                className={`${contentRevealClass} ${selectedId === 'dataverse' ? '!max-h-[600px] !opacity-100 !overflow-y-auto !mt-6' : ''}`}
+                className={`${contentRevealClass} ${selectedId === 'dataverse' ? '!mt-6 !max-h-[600px] !overflow-y-auto !opacity-100' : ''}`}
               >
-                <p className="text-secondary font-label text-sm mb-4 uppercase tracking-widest">
+                <p className="mb-4 font-label text-sm tracking-widest text-secondary uppercase">
                   Junior Software Engineer
                 </p>
-                <p className="text-on-surface-variant font-body leading-relaxed mb-4">
+                <p className="mb-4 font-body leading-relaxed text-on-surface-variant">
                   Delivered fullstack solutions in small agile teams for public sector clients including EVEA and AADE.
                 </p>
                 <div className="flex flex-wrap gap-2">

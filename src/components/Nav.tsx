@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { type SectionId, useActiveSection } from '@/hooks/useActiveSection';
+
 import { config } from '@/config';
+import type { SectionId } from '@/hooks/useActiveSection';
+import { useActiveSection } from '@/hooks/useActiveSection';
 
 /**
  * </>  code-brackets icon — paths hand-crafted from the Flaticon "code" icon
@@ -73,19 +75,19 @@ export function Nav() {
   }, [measurePill]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-slate-950/40 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
-      <div className="flex justify-between items-center max-w-7xl mx-auto px-8 h-20">
-        <div className="flex items-center gap-2.5 font-headline font-bold tracking-tighter text-on-surface text-xl">
-          <CodeIcon className="w-6 h-6 shrink-0" />
+    <nav className="fixed top-0 z-50 w-full bg-slate-950/40 shadow-[0_20px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+        <div className="flex items-center gap-2.5 font-headline text-xl font-bold tracking-tighter text-on-surface">
+          <CodeIcon className="h-6 w-6 shrink-0" />
           <span className="hidden sm:inline">
             Georgios{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-container">
+            <span className="bg-gradient-to-br from-primary to-primary-container bg-clip-text text-transparent">
               Georgiou
             </span>
           </span>
         </div>
 
-        <div ref={containerRef} className="hidden md:flex items-center gap-8 relative">
+        <div ref={containerRef} className="relative hidden items-center gap-8 md:flex">
           {pill && (
             <span
               className="absolute -bottom-1 h-[2px] rounded-full bg-blue-400"
@@ -104,8 +106,8 @@ export function Nav() {
                 linkRefs.current[id] = el ?? undefined;
               }}
               href={`#${id}`}
-              className={`font-headline tracking-tighter py-1 transition-colors duration-300 ${
-                active === id ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-100'
+              className={`py-1 font-headline tracking-tighter transition-colors duration-300 ${
+                active === id ? 'font-bold text-blue-400' : 'text-slate-400 hover:text-slate-100'
               }`}
             >
               {label}
@@ -117,7 +119,7 @@ export function Nav() {
           href={config.contact.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-xl font-bold hover:shadow-[0_10px_30px_rgba(45,98,228,0.3)] transition-all shadow-xl active:scale-95 inline-flex items-center"
+          className="inline-flex items-center rounded-xl bg-gradient-to-br from-primary to-primary-container px-6 py-2.5 font-bold text-on-primary shadow-xl transition-all hover:shadow-[0_10px_30px_rgba(45,98,228,0.3)] active:scale-95"
         >
           Contact Me
         </a>

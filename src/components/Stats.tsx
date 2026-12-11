@@ -24,17 +24,17 @@ export function Stats() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 bg-surface flex items-center justify-center min-h-[30vh]">
-      <div className="max-w-7xl w-full px-8 flex items-center justify-center">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 w-full justify-items-center">
+    <section ref={sectionRef} className="flex min-h-[30vh] items-center justify-center bg-surface py-20">
+      <div className="flex w-full max-w-7xl items-center justify-center px-8">
+        <div className="grid w-full grid-cols-1 justify-items-center gap-12 sm:grid-cols-3">
           {STATS.map((stat, i) => (
-            <div key={stat.label} className="text-center flex flex-col items-center">
+            <div key={stat.label} className="flex flex-col items-center text-center">
               <div
-                className={`text-4xl md:text-5xl font-headline font-bold text-primary mb-2 transition-all duration-700 ease-out ${DELAYS[i]} ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                className={`mb-2 font-headline text-4xl font-bold text-primary transition-all duration-700 ease-out md:text-5xl ${DELAYS[i]} ${visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
               >
                 {stat.value}
               </div>
-              <div className="text-on-surface-variant font-label text-sm uppercase tracking-widest">{stat.label}</div>
+              <div className="font-label text-sm tracking-widest text-on-surface-variant uppercase">{stat.label}</div>
             </div>
           ))}
         </div>

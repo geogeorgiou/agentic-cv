@@ -1,10 +1,10 @@
-import { Nav } from '@/components/Nav';
-import { Hero } from '@/components/Hero';
-import { Stats } from '@/components/Stats';
-import { Experience } from '@/components/Experience';
-import { TechStack } from '@/components/TechStack';
 import { ContactCTA } from '@/components/ContactCTA';
+import { Experience } from '@/components/Experience';
 import { Footer } from '@/components/Footer';
+import { Hero } from '@/components/Hero';
+import { Nav } from '@/components/Nav';
+import { Stats } from '@/components/Stats';
+import { TechStack } from '@/components/TechStack';
 
 export function App() {
   return (
