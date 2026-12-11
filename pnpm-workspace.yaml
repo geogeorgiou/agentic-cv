@@ -1,0 +1,6 @@
+# Single-package repo: this file only holds pnpm settings.
+minimumReleaseAge: 2880
+
+strictDepBuilds: true
+
+trustPolicy: no-downgrade
