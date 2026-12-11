@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# agentic-cv
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal CV site: React 19 + TypeScript, built with [Vite+](https://viteplus.dev) and deployed to GitHub Pages.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node from `.nvmrc` (24.22.3) and pnpm (version pinned in `packageManager`; Corepack or a recent pnpm will switch to it).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+pnpm install   # also installs the Git hooks (vp config)
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-import reactDom from 'eslint-plugin-react-dom';
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
+| Command                 | What it does                                           |
+| ----------------------- | ------------------------------------------------------ |
+| `pnpm dev`              | Dev server with HMR                                    |
+| `pnpm build`            | Production bundle in `dist/`                           |
+| `pnpm preview`          | Serve the production build                             |
+| `pnpm check`            | Format check, lint and type check (what CI runs)       |
+| `pnpm lint`             | oxlint only                                            |
+| `pnpm format`           | Format with oxfmt                                      |
+| `pnpm type-check`       | Type check only                                        |
+| `pnpm lint:actions`     | Audit GitHub Actions with zizmor (needs `gh auth`)     |
+| `pnpm actions:up`       | Bump SHA-pinned actions (7-day cooldown), then audit   |
+| `pnpm actions:outdated` | List action updates without applying them              |
+| `pnpm run deploy`       | Check, build and push `dist/` to the `gh-pages` branch |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Use `pnpm run deploy`, not `pnpm deploy`: the latter is a built-in pnpm command.
+
+## Tooling
+
+- Format, lint and staged-file rules all live in `vite.config.ts` (`fmt`, `lint`, `staged`).
+- Git hooks live in `.vite-hooks/`: pre-commit runs `vp staged`, commit-msg runs commitlint (Conventional Commits).
+- CI (`.github/workflows/ci.yml`) runs `pnpm check` and `pnpm build`; `zizmor.yml` audits workflows. Dependabot bumps actions weekly.
